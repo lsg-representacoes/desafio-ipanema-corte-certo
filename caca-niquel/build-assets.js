@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const root=__dirname,out=path.join(root,'dist');
 fs.mkdirSync(path.join(out,'produtos'),{recursive:true});
-for(const f of ['index.html','manifest.webmanifest'])fs.copyFileSync(path.join(root,f),path.join(out,f));
+for(const f of ['index.html','manifest.webmanifest','machine-3d.css'])fs.copyFileSync(path.join(root,f),path.join(out,f));
 const names=['01-diretos','02-lanches','03-especiais','04-espalhaveis','05-culinarios'];
 const all=names.flatMap(n=>JSON.parse(fs.readFileSync(path.join(root,'catalogo',n+'.json'),'utf8')));
 const entries=all.map(x=>{
