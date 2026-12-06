@@ -1,0 +1,90 @@
+/* LSG Game Studio — Ipanema caça-níquel / cabine 3D navy + gold.
+   Interactive DOM reels and lever, not a flat photograph. */
+#game{background:radial-gradient(ellipse at 50% 35%,#19499566 0%,transparent 73%);justify-content:flex-start;}
+#game .topbar{max-width:610px;}
+#game .gameTitle{font-size:clamp(16px,3.7vw,24px);color:#ffebae;}
+#game .hud{max-width:610px;}
+#game .hudCell{background:linear-gradient(160deg,#153d7d,#0a275b);border-color:#b48b4890;padding:8px 4px;}
+#game .hudCell strong{font-size:clamp(17px,4vw,24px);}
+.machineArea{--gold:#edb955;--bright:#ffe4a2;position:relative;width:min(100%,590px);max-width:590px;margin:0 auto;padding:0!important;aspect-ratio:1.07/1;min-height:unset;isolation:isolate;overflow:visible;flex:none;}
+.machineArea:before{content:"";position:absolute;left:5%;right:1%;bottom:0;height:8%;border-radius:50%;background:#0009;filter:blur(13px);}
+.cabinetSide{position:absolute;right:5%;top:13%;width:29%;height:78%;background:linear-gradient(112deg,#091d4d 0%,#16418d 34%,#072757 60%,#010a25 100%);border:3px solid #9a6625;clip-path:polygon(19% 0%,88% 6%,100% 95%,17% 100%,0 84%);border-radius:8px 32px 25px 12px;box-shadow:inset -13px 0 28px #0007,10px 7px 18px #0009;}
+.cabinetSide:after{content:"";position:absolute;top:2%;right:25%;height:84%;width:2.5%;background:#4aa8e2;border-radius:12px;transform:rotate(4deg);box-shadow:0 0 10px #2e8fee;}
+.cabinet{position:absolute;z-index:2;left:5%;top:8%;width:77%;height:85%;border:clamp(5px,1.4vw,10px) solid #d39a43;border-radius:10% 11% 7% 8% / 9% 9% 4% 4%;background:linear-gradient(110deg,#ffdc8b 0%,#f0b45a 2%,#734315 4%,#d99937 6%,#edba5a 9%,#132a5d 10%,#15458f 55%,#071c4c 100%);box-shadow:inset 0 0 0 3px #fff5bf,inset 4px 0 17px #fff6b2,10px 7px 0 #976128,14px 14px 26px #0009;transform:skewX(-1.4deg);}
+.cabinetArch{position:absolute;z-index:1;top:-3%;left:28%;width:48%;height:23%;border-radius:52% 52% 0 0;border:8px ridge #f9c86c;background:linear-gradient(100deg,#123e85,#09265f);box-shadow:0 3px 12px #0006;}
+.cabinet .machine{position:absolute;inset:0;overflow:hidden;border:0;border-radius:inherit;background:transparent;padding:0;box-shadow:none;}
+.cabinet .machine:before{display:none;}
+.cabinet .machine:after{content:"";position:absolute;z-index:0;left:1.5%;right:1.5%;bottom:1%;height:3%;border-radius:0 0 30px 30px;background:linear-gradient(#ffd48a,#985211 42%,#f2bd5a);}
+.marquee3d{position:absolute;z-index:2;top:5%;left:6.5%;width:86%;height:26%;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fff8d1,#f4d491 58%,#ab5b17 100%);border:clamp(5px,1.25vw,9px) ridge #e3a94f;border-radius:9%/16%;box-shadow:inset 0 0 20px #925420cc,0 3px 0 #62390f,0 8px 9px #0005;overflow:hidden;}
+.marquee3d:before{content:"";position:absolute;inset:3%;border:3px dotted #fff9d2;border-radius:7%/12%;box-shadow:inset 0 0 16px #f6ad43;background:repeating-conic-gradient(from 3deg at 50% 70%,#fff3b200 0.8%,transparent 1.2% 7%);opacity:.65;animation:lightFlicker 1.1s steps(2) infinite;pointer-events:none;}
+.marquee3d:after{content:"";position:absolute;inset:0;border:3px dotted #fff2b5;border-radius:inherit;animation:lightFlicker 1.2s steps(2) infinite;pointer-events:none;}
+@keyframes lightFlicker{50%{opacity:.35}}
+.marquee3d img{position:relative;z-index:1;max-width:83%;max-height:77%;object-fit:contain;filter:drop-shadow(1px 2px 0 #fff6);}
+/* Gold inset around genuinely spinning DOM reels */
+.reelWindow{position:absolute;z-index:2;top:34.6%;left:6%;width:86%;height:36%;border:clamp(5px,1vw,8px) ridge #eec16f;border-radius:10px;background:linear-gradient(135deg,#271709,#845018 6%,#0b1329 14%,#020b22 86%,#dc9b42 100%);padding:2.5%;box-shadow:inset 0 0 19px #000a,0 2px 1px #ffe6a2;}
+.reels{height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:0;border:0;border-radius:7px;background:#3e250f;box-shadow:0 0 0 2px #d4a254,inset 0 0 15px #000b;overflow:hidden;}
+.reel{height:100%!important;min-height:unset!important;border:0;border-radius:0;background:linear-gradient(90deg,#d3cfce,#ffffff 20%,#fffefa 75%,#bbc4d3);box-shadow:inset -4px 0 9px #463c3b55;isolation:isolate;overflow:hidden;}
+.reel:nth-child(n+2){border-left:3px solid #ad7725;}
+.reel:before,.reel:after{height:14%;z-index:3;}
+.reel:before{background:linear-gradient(#17233d90,transparent);}
+.reel:after{background:linear-gradient(transparent,#14203890);}
+.reelStrip{height:100%;width:100%;display:grid;grid-template-rows:25% 50% 25%;align-items:stretch;gap:0;}
+.reelCell{height:100%;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.reelCell.middle{border-block:1px solid #bd985f66;background:#fffefa;box-shadow:inset 0 0 15px #eacb8255;}
+.reelCell .symbol{height:100%;min-height:0;justify-content:center;gap:2px;padding:1px;}
+.reelCell.middle .symbol .productImg{width:92%;height:72%;max-height:none;object-fit:contain;}
+.reelCell.middle .symbol.logoSym img{height:73%;width:96%;max-height:none;}
+.reelCell.middle .symbol .glyph{font-size:clamp(25px,5.8vw,51px);}
+.reelCell .symbol .name{font-size:clamp(7px,1.45vw,10px);letter-spacing:-.04em;max-width:94%;max-height:24%;overflow:hidden;}
+.reelCell:not(.middle) .symbol .name{display:none;}
+.reelCell:not(.middle) .symbol img{width:70%;height:93%;max-height:100%;object-fit:contain;}
+.reelCell:not(.middle) .symbol .glyph{font-size:clamp(14px,4vw,27px);}
+.reelCell .symbol.logoSym{padding:0;}
+.reel.spinning .reelStrip{animation:reelWobble .14s linear infinite;filter:blur(1px);}
+.reel.spinning .symbol{animation:none;}
+.winLight .reelCell.middle{background:#fff0a6;box-shadow:inset 0 0 17px #ffcb4d;}
+.winLight .reelWindow{box-shadow:0 0 19px #ffe783,inset 0 0 15px #ffae4b;}
+.payline{position:absolute;z-index:4;left:-2%;right:-2%;top:49.5%;height:2px;background:#ffdc55b0;box-shadow:0 0 8px #ffe38d;pointer-events:none;}
+/* Control shelf below the reels: six metallic press-buttons */
+.slotShelf{position:absolute;z-index:2;left:4%;width:89%;top:72%;height:10%;border:clamp(3px,.9vw,6px) ridge #e6b661;border-radius:8% 8% 19% 19% / 20% 20% 38% 38%;transform:perspective(400px) rotateX(24deg);background:linear-gradient(#214c91,#07215c);display:flex;align-items:center;justify-content:space-evenly;padding:3%;box-shadow:0 5px 3px #744310;}
+.slotShelf .slotKey{display:block;border:2px outset #fff7e3;border-radius:50%;width:14%;aspect-ratio:1.65/1;max-height:32px;background:radial-gradient(ellipse at 39% 30%,#fff,#e6e7ed 50%,#8c8f9a 86%);box-shadow:0 3px 0 #6d4116,0 5px 6px #0007;padding:0;}
+.slotShelf .slotKey[aria-label]{cursor:pointer;}
+.slotShelf .slotKey:not([aria-label]){pointer-events:none;}
+.slotShelf .slotKey:active{transform:translateY(3px);box-shadow:0 1px 0 #6d4116;}
+/* Lower branded panel occupies lower machine section, like supplied image. */
+.slotFront{position:absolute;z-index:2;left:7%;width:84%;top:84%;height:13%;border:clamp(3px,.85vw,6px) ridge #e7bb65;border-radius:8px;background:linear-gradient(135deg,#1b5db6 0%,#123e85 21%,#081f5c 85%);display:grid;place-items:center;box-shadow:inset 0 0 0 2px #e9b252,0 4px 10px #0008;}
+.slotFront:before,.slotFront:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#fff3ae,#bd7d2d);box-shadow:0 0 3px #ffebc0;top:9px;}
+.slotFront:before{left:9px;}.slotFront:after{right:9px;}
+.slotFront img{width:64%;max-height:93%;object-fit:contain;filter:drop-shadow(1px 1px 1px #092250);}
+.slotFooter{position:absolute;z-index:1;top:97%;left:6%;width:88%;height:3.7%;background:linear-gradient(#f4cb79,#9a631a 60%,#7a4217);border-radius:0 0 15px 15px;box-shadow:0 5px 0 #764b1a,0 10px 20px #0008;}
+/* Lever mounted on 3D navy side, right of cabinet */
+.machineArea .lever{position:absolute;z-index:8;right:0.8%;top:29%;width:18%;height:45%;transform:none;display:block;touch-action:none;}
+.machineArea .leverBase{position:absolute;left:1%;top:61%;width:73%;height:23%;border:clamp(3px,1vw,6px) ridge #ffc86b;background:linear-gradient(100deg,#7d4c1b,#fcd18a 29%,#a76323 72%,#6e421b);border-radius:50%;box-shadow:inset -4px 0 7px #603b1e,0 4px 7px #0009;}
+.machineArea .leverRod{position:absolute;left:35%;top:13%;width:10%;height:62%;transform-origin:50% 92%;border-radius:8px;background:linear-gradient(90deg,#ab6922,#fff2b5 35%,#f2b54c 70%,#9a601c);box-shadow:2px 2px 3px #0009;transform:rotate(15deg);transition:transform .24s;}
+.machineArea .leverKnob{position:absolute;top:-12%;left:-130%;width:360%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 29% 19%,#ffd5cf 2%,#f74b50 16%,#eb0317 50%,#700b18 91%);box-shadow:inset -5px -6px 10px #62080e,3px 4px 8px #0008;}
+.machineArea .lever.pulled .leverRod{transform:rotate(57deg) translateY(7%);}
+.machineArea .leverLabel{position:absolute;top:88%;left:-27%;font-size:clamp(8px,1.9vw,12px);color:#ffdf86;font-weight:1000;white-space:nowrap;}
+.machineArea .lever:focus-visible{outline:2px solid white;border-radius:12px;}
+.slotLegend{position:absolute;left:10%;right:16%;bottom:-1%;color:#fce5ac;font-size:clamp(8px,1.8vw,11px);font-weight:900;white-space:nowrap;text-align:center;text-shadow:0 2px 4px #0009;}
+#game .notice{max-width:560px;min-height:56px;padding:9px;}
+#game .gameBottom{max-width:530px;}
+#game .pullBtn{min-height:45px;}
+@media (max-width:420px){
+ #game{gap:7px;padding:9px 11px;}
+ .machineArea{width:100%;aspect-ratio:1.02/1;}
+ .machineArea .cabinet{left:3%;width:80%;}
+ .machineArea .lever{right:-1%;width:19%;}
+ .reelCell .symbol .name{font-size:7px;}
+ .slotLegend{font-size:7px;}
+ .marquee3d{height:27%;}
+ #game .notice{min-height:58px;}
+ #game .gameTitle{font-size:15px;}
+}
+@media (orientation:landscape) and (max-height:640px) {
+ .machineArea{width:min(100%,510px)!important;max-width:510px!important;aspect-ratio:1.13/1;min-height:0;max-height:72vh;}
+ #game .machineArea{grid-column:2;grid-row:1/4;}
+ #game .notice{grid-column:1;grid-row:4;}
+ #game .gameBottom{grid-column:2;grid-row:4;}
+ .slotLegend{bottom:0;}
+}
+@media (prefers-reduced-motion:reduce){.marquee3d:before,.marquee3d:after{animation:none;}}
