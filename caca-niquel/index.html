@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#071e48">
+<meta name="description" content="Ipanema Queijos — Caça-Níquel Premiado. Jogo promocional gratuito com três rodadas.">
+<title>Ipanema Queijos — Caça-Níquel Premiado | LSG Game Studio V1</title>
+<link rel="icon" href="https://ipanemaqueijos.com.br/images/logo.svg" type="image/svg+xml">
+<style>
+:root{--navy:#071e48;--blue:#123f86;--sky:#27a7df;--gold:#ffc45a;--pale:#fff5d5;--white:#fff;--red:#e73154;--ink:#071f3d;--glass:#ffffff18}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;min-height:100dvh;background:#06132b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{overflow:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.52;cursor:not-allowed}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 10%,#2456a0 0,#081734 53%,#020919 100%)}
+#shell{position:relative;width:min(100%,760px);height:100%;height:100dvh;max-height:980px;overflow:hidden;border-inline:1px solid #ffffff12;background:radial-gradient(ellipse at 50% 5%,#2657ad 0%,#071d49 40%,#040c23 100%);isolation:isolate}
+#shell:before{content:"";pointer-events:none;position:absolute;inset:-15%;background:conic-gradient(from 40deg at 50% 58%,transparent 0 10%,#4da6ff10 13%,transparent 17% 27%,#efb95513 31%,transparent 35% 50%,#4da6ff10 53%,transparent 58% 70%,#ffbf4f10 74%,transparent 78%);animation:beams 17s linear infinite}
+@keyframes beams{to{transform:rotate(360deg)}}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(14px,3.6vmin,28px);gap:14px;overflow:auto;overscroll-behavior:contain}
+.cover{justify-content:space-around;text-align:center;padding-top:26px;padding-bottom:35px}
+.logoPlate{display:flex;align-items:center;justify-content:center;min-height:78px;width:min(70%,335px);padding:14px 17px;border-radius:24px;background:linear-gradient(135deg,#fff,#f1f6ff);box-shadow:0 16px 35px #0007,0 0 0 4px #ffffff12}
+.brandLogo{display:block;max-width:100%;width:230px;height:60px;object-fit:contain}
+.brandFallback{display:none;color:#113779;font-size:27px;font-weight:1000;font-style:italic}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,7vmin,58px);font-weight:1000;letter-spacing:-.05em;line-height:.98;text-shadow:0 3px 0 #00173f,0 10px 25px #0009}h1 b{color:var(--gold)}h1 small{display:block;font-size:.34em;font-weight:900;letter-spacing:.17em;color:#e8f6ff;margin-bottom:9px}
+.tagline{font-size:clamp(12px,2.6vmin,16px);font-weight:750;letter-spacing:.04em;color:#b8e6ff}
+.orbit{position:relative;display:grid;place-items:center;width:min(92%,480px);height:clamp(210px,39vh,340px);min-height:205px}
+.orbit:before{content:"";position:absolute;width:min(82vw,350px);height:min(82vw,350px);max-height:100%;border:2px dashed #ffd57360;border-radius:50%;animation:halo 28s linear infinite}
+@keyframes halo{to{transform:rotate(-360deg)}}
+.orbit span{position:absolute;font-size:clamp(24px,6vw,46px);filter:drop-shadow(0 8px 13px #0008);animation:float 2.8s ease-in-out infinite}
+.orbit .o1{top:3%;left:4%}.orbit .o2{top:12%;right:2%;animation-delay:-1s}.orbit .o3{bottom:3%;left:4%;animation-delay:-2s}.orbit .o4{bottom:2%;right:4%;animation-delay:-.7s}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
+.miniSlot{position:relative;width:min(74%,370px);border:9px solid #d9a54a;border-radius:24px;padding:25px 10px 16px;background:linear-gradient(130deg,#145fa5,#092b72 70%);box-shadow:0 8px 0 #72481a,0 25px 35px #0008, inset 0 0 0 3px #fff4c160}
+.miniSlot:before{content:"";position:absolute;inset:-13px;border:3px dotted #fff0a6;border-radius:30px;animation:bulbs .7s steps(2) infinite}
+@keyframes bulbs{50%{opacity:.24}}
+.miniCells{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.miniCells div{background:#f8f8f2;color:#122d61;min-width:0;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:clamp(34px,8vw,60px);box-shadow:inset 0 4px 10px #0002}
+.miniTitle{color:#fff4c6;font-weight:1000;letter-spacing:.22em;font-size:13px;margin:0 0 12px}
+.actions{width:min(100%,405px);display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.btn{border:2px solid #ffffff60;border-radius:16px;padding:13px 9px;min-height:49px;min-width:0;background:linear-gradient(180deg,#2656a5,#0e316c);color:#fff;font-weight:900;font-size:clamp(12px,2.9vmin,16px);box-shadow:0 5px 0 #021634,0 7px 12px #0005;transition:transform .15s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #021634}
+.btn.gold{background:linear-gradient(#ffe28a,#eaa635);color:#4d2805;border-color:#fff3b3;box-shadow:0 5px 0 #9c6116}
+.btn.red{background:linear-gradient(#ef5365,#b52746)}
+.btn.wide{grid-column:1/-1}
+.tiny{font-size:11px;color:#a1cbf0;text-align:center;max-width:420px}
+.game{justify-content:flex-start;gap:clamp(8px,1.7vh,15px);padding:clamp(10px,2.7vmin,19px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;width:100%;gap:9px}
+.smallLogo{height:42px;width:145px;object-fit:contain;padding:5px 12px;border-radius:12px;background:#fff}
+.iconBtn{width:42px;height:42px;flex:0 0 42px;border:1px solid #f4d78f;background:#133a79;border-radius:12px;color:white;font-size:22px}
+.gameTitle{text-align:center;font-size:clamp(17px,4.2vmin,28px);font-weight:1000;letter-spacing:.035em;color:#ffe39d;text-shadow:0 3px 0 #061533}
+.hud{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hudCell{padding:10px 5px;border:1px solid #89b7fe6b;background:#09316dad;border-radius:13px;text-align:center;min-width:0}
+.hudCell span{font-size:clamp(10px,2.3vw,12px);display:block;color:#c3e5ff;font-weight:700}.hudCell strong{font-size:clamp(20px,5vw,29px);display:block;font-variant-numeric:tabular-nums}
+.machineArea{position:relative;width:100%;max-width:560px;align-self:center;padding:9px 39px 0 0;margin:4px auto}
+.machine{position:relative;border:clamp(8px,1.5vw,13px) solid #e7b757;border-radius:28px 28px 35px 35px;background:linear-gradient(150deg,#19478b,#123d80 48%,#091d46);padding:22px clamp(10px,2vw,19px) 24px;box-shadow:inset 0 0 0 3px #ffeea4,0 7px 0 #81531c,0 25px 30px #0009}
+.machine:before{content:"";position:absolute;inset:-16px;border:4px dotted #ffea97;border-radius:36px;animation:bulbs 1.1s steps(2) infinite;pointer-events:none}
+.machineHead{font-size:clamp(12px,2.8vw,17px);font-weight:1000;letter-spacing:.15em;text-align:center;color:#fff0b4;margin:-7px 0 14px}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(5px,1.6vw,10px);padding:8px;border:5px solid #bdcde3;border-radius:17px;background:#11213f;box-shadow:inset 0 5px 15px #000a,0 5px 16px #0009}
+.reel{height:clamp(125px,25vh,195px);background:linear-gradient(#c0ccdd,#fff 18% 82%,#becbe1);border-radius:9px;display:grid;place-items:center;overflow:hidden;color:#15315c;border:1px solid #c7c7c7;position:relative}
+.reel:before,.reel:after{content:"";position:absolute;left:0;right:0;height:17px;z-index:2;pointer-events:none}.reel:before{top:0;background:linear-gradient(#8592a86b,transparent)}.reel:after{bottom:0;background:linear-gradient(transparent,#8495b162)}
+.symbol{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;height:100%;gap:6px;min-width:0;transition:transform .12s}
+.symbol .glyph{font-size:clamp(39px,8vw,66px);filter:drop-shadow(0 5px 4px #0002)}
+.symbol .name{font-weight:1000;font-size:clamp(9px,2.4vw,13px);line-height:1.1;text-transform:uppercase;text-align:center;color:#0b2d5c;max-width:98%;overflow-wrap:anywhere}
+.symbol.logoSym{padding:5px;gap:3px}
+.symbol.logoSym img{width:94%;height:60%;max-height:69px;object-fit:contain}
+.symbol.logoSym .name{font-size:clamp(9px,2vw,12px);color:#a51c3b}
+.reel.spinning .symbol{animation:reelWobble .17s linear infinite}
+@keyframes reelWobble{0%{transform:translateY(-17%) scaleY(.92);filter:blur(3px)}50%{transform:translateY(5%) scaleY(.92);filter:blur(2px)}100%{transform:translateY(17%) scaleY(.92);filter:blur(3px)}}
+.winLight .reel{outline:3px solid #ffde70;box-shadow:0 0 20px #ffe763, inset 0 0 30px #ffec6b}
+.payout{text-align:center;color:#fff0b3;font-size:clamp(11px,2.4vw,15px);font-weight:850;letter-spacing:.02em;margin-top:14px}
+.lever{position:absolute;top:14%;right:-4px;width:52px;height:235px;display:flex;flex-direction:column;align-items:center;touch-action:none;z-index:5;cursor:grab;outline:none}
+.lever:focus-visible{outline:3px solid white;border-radius:20px}
+.leverBase{position:absolute;top:71%;width:49px;height:61px;background:linear-gradient(90deg,#73849b,#dce6ee,#72849f);border-radius:13px;box-shadow:4px 4px 9px #0009;border:3px solid #2c3953}
+.leverRod{position:absolute;top:27px;width:12px;height:150px;border-radius:12px;background:linear-gradient(90deg,#586779,#e6f6ff,#687789);box-shadow:4px 3px 4px #0006;transform-origin:50% 94%;transition:transform .22s}
+.leverKnob{position:absolute;top:-5px;left:-15px;width:43px;height:43px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffb7c4,#f44367 33%,#97112c 80%);box-shadow:inset -4px -5px 9px #700,0 3px 7px #0009}
+.lever.pulled .leverRod{transform:rotate(35deg) translateY(18px)}
+.leverLabel{position:absolute;bottom:-7px;white-space:nowrap;font-size:11px;font-weight:1000;color:#ffe5a0;text-shadow:0 2px 4px #000}
+.notice{width:100%;max-width:510px;min-height:73px;border-radius:15px;border:1px solid #e6c17866;background:#082b65bb;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:11px;gap:3px}
+.notice strong{font-size:clamp(15px,3.6vw,21px);color:#ffdb80}.notice span{font-size:clamp(11px,2.5vw,14px);color:#cce7ff}
+.gameBottom{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px}
+.pullBtn{flex:1;background:linear-gradient(#ffe28a,#e6a52f);color:#402208;border-radius:16px;padding:13px;border:2px solid #fff0ba;font-weight:1000;box-shadow:0 5px 0 #8e5b14;min-height:49px}
+#statusNote{color:#b4d7f2;font-size:11px;text-align:center}
+.overlay{position:absolute;inset:0;z-index:80;background:#031027df;display:grid;place-items:center;padding:14px;overflow:auto}
+.modal{width:min(100%,510px);max-height:94dvh;overflow:auto;border:3px solid #ffc864;border-radius:22px;background:linear-gradient(155deg,#16488c,#071e48);padding:clamp(16px,3vw,26px);box-shadow:0 15px 50px #000b;text-align:center}
+.modal h2{color:#ffe19a;font-size:clamp(22px,5vw,31px);margin:0 0 11px}
+.modal p{font-size:14px;line-height:1.48;color:#d9eaff;margin-bottom:12px}
+.modal label{display:block;text-align:left;margin:12px 0 5px;font-weight:800;color:#e9f1ff;font-size:14px}
+.field{width:100%;border-radius:12px;border:2px solid #8eb4e3;background:#fff;color:#12375b;padding:12px;font-size:17px}
+.modalActions{margin-top:15px;display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.ruleTiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+.ruleTile{display:grid;place-items:center;background:#ecf4ff;color:#133364;border-radius:12px;min-height:98px;padding:8px;font-size:25px}
+.ruleTile small{font-size:11px;font-weight:900;color:#1b437c}
+.demoBox{border:2px solid #ffd782;border-radius:16px;background:#082553;padding:13px;margin:11px 0}
+.demoReels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.demoReel{background:#fff;border-radius:10px;color:#174473;padding:16px 7px;min-height:90px;display:grid;place-items:center;font-size:clamp(37px,9vw,56px)}
+.demoReel.shake{animation:demoSpin .32s linear infinite}
+@keyframes demoSpin{50%{transform:translateY(-6px);filter:blur(2px)}}
+.demoBar{width:100%;height:6px;background:#6885aa;border-radius:9px;margin:10px 0;overflow:hidden}
+.demoBar i{display:block;width:0;height:100%;background:#ffe17d}
+.settingRow{text-align:left;background:#ffffff12;padding:12px;margin:10px 0;border-radius:13px;border:1px solid #ffffff2e}
+.settingRow strong{display:flex;justify-content:space-between;font-size:14px}
+input[type=range]{width:100%;margin-top:11px;accent-color:#ffc45a}
+.rankTable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}.rankTable th{color:#ffe9a4}.rankTable td,.rankTable th{padding:8px 3px;border-bottom:1px solid #ffffff26;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rankTable th:nth-child(2),.rankTable td:nth-child(2){width:43%;text-align:left}.rankTable td:nth-child(1){color:#ffd776;font-weight:1000}.rankTable td:nth-child(3){font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:6px 11px;border-radius:999px;background:#ffd875;color:#562a08;font-size:12px;font-weight:1000}
+.celebrate{animation:celebrate .7s ease-in-out 2}
+@keyframes celebrate{50%{transform:scale(1.07);filter:drop-shadow(0 0 20px #ffe255)}}
+@media(orientation:landscape) and (max-height:640px){
+ #shell{max-width:1150px}.cover{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;align-items:center;gap:7px;padding:10px 24px}
+ .cover .logoPlate{grid-column:1;grid-row:1}.cover .headline{grid-column:1;grid-row:2}.cover .orbit{grid-column:2;grid-row:1/4;height:min(90vh,400px);min-height:0;width:100%}.cover .actions{grid-column:1;grid-row:3}.cover .tiny{grid-column:1;grid-row:4}
+ .game{display:grid;grid-template-columns:minmax(225px,.66fr) minmax(300px,1fr);grid-template-rows:auto auto 1fr auto;gap:6px;padding:8px 18px}
+ .topbar{grid-column:1;grid-row:1}.gameTitle{grid-column:1;grid-row:2}.hud{grid-column:1;grid-row:3;display:flex;flex-direction:column}.hudCell{padding:5px}
+ .machineArea{grid-column:2;grid-row:1/4;max-width:610px;margin:0 auto;padding:0 38px 0 0}.machine{padding:12px}.machineHead{margin:0 0 8px}.reel{height:clamp(90px,36vh,180px)}
+ .notice{grid-column:1;grid-row:4;min-height:50px}.gameBottom{grid-column:2;grid-row:4;justify-self:center}.game #statusNote{display:none}
+ .lever{height:170px}.leverRod{height:115px}.leverBase{top:72%;height:44px}
+}
+@media(max-width:390px){.view{gap:8px}.machineArea{padding-right:29px}.lever{right:-10px;transform:scale(.8);transform-origin:top right}.machine{border-width:7px;padding:14px 8px}.reel{height:128px}.hudCell{padding:8px 2px}.miniSlot{width:79%}.logoPlate{min-height:60px}.brandLogo{height:48px}.cover .orbit{height:32vh}.modal{padding:15px}}
+@media(prefers-reduced-motion:reduce){.orbit span,.orbit:before,#shell:before,.miniSlot:before,.machine:before{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><main id="shell">
+<section class="view cover" id="cover">
+  <div class="logoPlate"><img class="brandLogo" alt="Ipanema Queijos" src="https://ipanemaqueijos.com.br/images/logo.svg" onerror="this.hidden=true;this.nextElementSibling.style.display='block'"><span class="brandFallback">ipanema</span></div>
+  <div class="headline"><h1><small>LSG GAME STUDIO APRESENTA</small>CAÇA-NÍQUEL<br><b>PREMIADO</b></h1><p class="tagline">3 RODADAS · QUEIJOS · JACKPOT</p></div>
+  <div class="orbit" aria-hidden="true"><span class="o1">🧀</span><span class="o2">✨</span><span class="o3">🥛</span><span class="o4">🏆</span><div class="miniSlot"><div class="miniTitle">IPANEMA ★ 777</div><div class="miniCells"><div>🧀</div><div>🧀</div><div>🧀</div></div></div></div>
+  <div class="actions">
+    <button class="btn gold wide" id="btnStart">🎰 INICIAR JOGO</button>
+    <button class="btn" id="btnHow">▶ COMO JOGAR</button>
+    <button class="btn" id="btnRanking">🏆 RANKING</button>
+    <button class="btn" id="btnSettings">⚙ CONFIGURAÇÕES</button>
+    <button class="btn" id="btnAbout">ℹ PONTUAÇÃO</button>
+  </div>
+  <p class="tiny">Jogo promocional gratuito • Sem apostas ou prêmios em dinheiro • Ipanema Queijos</p>
+</section>
+<section class="view game" id="game" hidden>
+  <header class="topbar"><img class="smallLogo" alt="Ipanema Queijos" src="https://ipanemaqueijos.com.br/images/logo.svg"><div style="display:flex;gap:8px"><button class="iconBtn" id="gameSettings" title="Configurações">⚙</button><button class="iconBtn" id="gameHome" title="Voltar à capa">⌂</button></div></header>
+  <h2 class="gameTitle">🎰 CAÇA-NÍQUEL IPANEMA</h2>
+  <div class="hud"><div class="hudCell"><span>JOGADOR</span><strong id="hudPlayer" style="font-size:clamp(13px,3.3vw,19px);overflow:hidden;text-overflow:ellipsis">—</strong></div><div class="hudCell"><span>RODADA</span><strong id="hudRound">1/3</strong></div><div class="hudCell"><span>PONTOS</span><strong id="hudScore">0</strong></div></div>
+  <div class="machineArea">
+    <div class="machine" id="machine"><div class="machineHead">★ IPANEMA ★ QUEIJOS ★</div><div class="reels" id="reels"><div class="reel" id="reel0"></div><div class="reel" id="reel1"></div><div class="reel" id="reel2"></div></div><div class="payout">3 QUEIJOS IGUAIS = PRÊMIO · 3 LOGOS = JACKPOT</div></div>
+    <div class="lever" id="lever" tabindex="0" role="button" aria-label="Abaixe a alavanca para girar os rolos"><div class="leverBase"></div><div class="leverRod"><div class="leverKnob"></div></div><span class="leverLabel">PUXE ↓</span></div>
+  </div>
+  <div class="notice" aria-live="polite"><strong id="resultHeadline">PRONTO PARA GIRAR?</strong><span id="resultMessage">Puxe a alavanca para a primeira rodada!</span></div>
+  <div class="gameBottom"><button class="pullBtn" id="pullBtn">🎰 PUXAR ALAVANCA</button><button class="iconBtn" id="gameHow" title="Como jogar">?</button></div>
+  <div id="statusNote">3 rodadas por jogador · Pontos fictícios · Sem apostas</div>
+</section>
+<div class="overlay" id="overlay" hidden><section class="modal" id="modal" role="dialog" aria-modal="true" aria-live="off"></section></div>
+</main></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const BRAND='https://ipanemaqueijos.com.br/images/logo.svg';
+const ITEMS=[
+ {key:'logo',name:'Logo Ipanema',glyph:'⭐',type:'jackpot',points:500},
+ {key:'coelho',name:'Coalho',glyph:'🧀',type:'premium',points:200},
+ {key:'parmesao',name:'Parmesão',glyph:'🧀',type:'premium',points:200},
+ {key:'mussarela',name:'Mussarela',glyph:'🧀',type:'common',points:100},
+ {key:'prato',name:'Prato',glyph:'🧀',type:'common',points:100},
+ {key:'ricota',name:'Ricota',glyph:'🥛',type:'common',points:100},
+ {key:'requeijao',name:'Requeijão',glyph:'🥣',type:'common',points:100}
+];
+const BYKEY=Object.fromEntries(ITEMS.map(i=>[i.key,i]));
+const KEY_SETTINGS='lsg_ipanema_slot_settings_v1',KEY_RANK='lsg_ipanema_slot_top10_demo_v1';
+const DIFFICULTIES={
+ facil:{label:'Fácil',win:0.52,jackpot:0.065},
+ normal:{label:'Normal',win:0.31,jackpot:0.025},
+ dificil:{label:'Difícil',win:0.16,jackpot:0.009}
+};
+const $overlay=$('overlay'),$modal=$('modal');
+let currentPlayer='',round=0,total=0,winCount=0,jackpotCount=0,isSpinning=false,startAt=0;
+let lastResults=['mussarela','prato','coelho'],timers=[],musicTimer=null,gearTimer=null,audioContext=null,gearNoise=null,audioAllowed=false;
+let tutorialTimer=null,settings={music:0.58,effects:0.76,difficulty:'normal',mute:false};
+const fmt=x=>Number(x).toLocaleString('pt-BR');
+const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,Number(n)||0));
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY_SETTINGS)||'{}');if(s&&typeof s==='object')settings={...settings,...s};}catch(e){} if(!DIFFICULTIES[settings.difficulty])settings.difficulty='normal';}
+function saveSettings(){try{localStorage.setItem(KEY_SETTINGS,JSON.stringify(settings));}catch(e){}}
+function rankLoad(){try{return JSON.parse(localStorage.getItem(KEY_RANK)||'[]')||[]}catch(e){return []}}
+function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]))}
+function later(fn,ms){const t=setTimeout(()=>{timers=timers.filter(x=>x!==t);fn()},ms);timers.push(t);return t}
+function clearTimers(){for(const t of timers)clearTimeout(t);timers=[]}
+function showModal(content){$modal.innerHTML=content;$overlay.hidden=false}
+function hideModal(){if(tutorialTimer){clearInterval(tutorialTimer);tutorialTimer=null}$overlay.hidden=true;$modal.innerHTML=''}
+function screen(id){$('cover').hidden=id!=='cover';$('game').hidden=id!=='game';}
+function symbolHtml(key){const x=BYKEY[key];return '<div class="symbol '+(key==='logo'?'logoSym':'')+'">'+(key==='logo'?'<img alt="Ipanema" src="'+BRAND+'">':'<div class="glyph">'+x.glyph+'</div>')+'<div class="name">'+esc(x.name)+'</div></div>'}
+function displayReels(keys){keys.forEach((x,i)=>{$('reel'+i).innerHTML=symbolHtml(x)});}
+function hud(){$('hudPlayer').textContent=currentPlayer;$('hudRound').textContent=Math.min(round+1,3)+'/3';$('hudScore').textContent=fmt(total)}
+function notice(h,m){$('resultHeadline').textContent=h;$('resultMessage').textContent=m}
+function ensureAudio(){if(!audioAllowed)return null;try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();return audioContext;}catch(e){return null}}
+function tone(freq=440,dur=.11,vol=.12,type='sine',when=0,category='effects'){
+ const ctx=ensureAudio();if(!ctx||settings.mute)return;
+ const amp=(category==='music'?settings.music:settings.effects)*vol;if(amp<.0005)return;
+ const at=ctx.currentTime+when,o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type;o.frequency.setValueAtTime(freq,at);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(amp,at+.009);g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+ o.connect(g);g.connect(ctx.destination);o.start(at);o.stop(at+dur+.02);
+}
+function unlockAudio(){audioAllowed=true;ensureAudio();}
+function clickSfx(){tone(710,.055,.03,'triangle')}
+function leverSfx(){tone(145,.15,.23,'sawtooth');tone(98,.19,.19,'triangle',.13);tone(360,.075,.095,'square',.24)}
+function reelStopSfx(i){tone(350+i*90,.07,.11,'square');tone(143,.10,.07,'triangle',.028)}
+function loseSfx(){tone(385,.12,.06,'triangle');tone(310,.12,.05,'triangle',.18)}
+function prizeSfx(p){const notes=p===500?[523,659,784,988,1175,1568]:p===200?[523,698,880,1046]:[440,554,659,880];notes.forEach((n,i)=>tone(n,.19,p===500?.19:.11,'square',i*.115));tone(156,.4,.11,'triangle',.13)}
+function songStep(){
+ if(settings.mute||settings.music<=0||document.hidden||!audioAllowed)return;
+ const melody=[523,659,784,659,587,698,880,698,523,784,988,784,659,784,880,659];
+ const i=(songStep.counter=(songStep.counter||0)+1)%melody.length;
+ tone(melody[i],.15,.085,'triangle',0,'music');
+ if(i%4===0)tone([131,147,165,147][Math.floor(i/4)],.27,.075,'sine',.025,'music');
+}
+function startMusic(){if(musicTimer)return;musicTimer=setInterval(songStep,205);}
+function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null}
+function makeGearNoise(){
+ const ctx=ensureAudio();if(!ctx||settings.effects<=0||settings.mute)return;
+ const size=Math.floor(ctx.sampleRate*.33),buf=ctx.createBuffer(1,size,ctx.sampleRate),v=buf.getChannelData(0);
+ for(let i=0;i<size;i++)v[i]=(Math.random()*2-1)*(.55+.45*Math.sin(i*.07));
+ const source=ctx.createBufferSource(),low=ctx.createBiquadFilter(),gain=ctx.createGain();
+ low.type='bandpass';low.frequency.value=330;low.Q.value=.55;gain.gain.value=settings.effects*.16;
+ source.buffer=buf;source.loop=true;source.connect(low).connect(gain).connect(ctx.destination);source.start();gearNoise={source,gain};
+}
+function stopGearNoise(){if(gearNoise){try{gearNoise.source.stop()}catch(e){}gearNoise=null}if(gearTimer){clearInterval(gearTimer);gearTimer=null}}
+function startGearNoise(){stopGearNoise();makeGearNoise();gearTimer=setInterval(()=>{if(settings.mute)return;tone(95+Math.random()*120,.035,.025,'square')},92);}
+function winOutcome(){
+ const level=DIFFICULTIES[settings.difficulty],r=Math.random();
+ if(r<level.jackpot)return ['logo','logo','logo'];
+ if(r<level.win){
+  const x=(Math.random()<.33?['coelho','parmesao']:['ricota','requeijao','mussarela','prato']);
+  const key=x[Math.floor(Math.random()*x.length)];return [key,key,key];
+ }
+ let keys;
+ do{keys=Array.from({length:3},()=>ITEMS[Math.floor(Math.random()*ITEMS.length)].key)}while(keys[0]===keys[1]&&keys[1]===keys[2]);
+ return keys;
+}
+function setSpinning(on){isSpinning=on;$('pullBtn').disabled=on;$('lever').setAttribute('aria-disabled',on?'true':'false');$('reels').classList.toggle('busy',on);if(!on){$('lever').classList.remove('pulled')}}
+function pull(){
+ if(isSpinning||round>=3||$('game').hidden||!$overlay.hidden)return;
+ unlockAudio();leverSfx();$('lever').classList.add('pulled');$('machine').classList.remove('winLight');
+ const outcome=winOutcome();round++;hud();setSpinning(true);notice('OS ROLOS ESTÃO GIRANDO','Acompanhe a parada de cada rolo...');
+ const cycles=[0,0,0],stopped=[false,false,false],start=performance.now();
+ startGearNoise();const spinInterval=setInterval(()=>{
+  for(let i=0;i<3;i++){
+   if(stopped[i])continue;
+   cycles[i]++;$('reel'+i).classList.add('spinning');
+   $('reel'+i).innerHTML=symbolHtml(ITEMS[(cycles[i]+i*2+Math.floor(Math.random()*ITEMS.length))%ITEMS.length].key);
+  }
+ },95);
+ const finishAt=[1750,2280,2800];
+ finishAt.forEach((when,i)=>later(()=>{
+   stopped[i]=true;$('reel'+i).classList.remove('spinning');$('reel'+i).innerHTML=symbolHtml(outcome[i]);reelStopSfx(i);
+   if(i===2){
+     clearInterval(spinInterval);stopGearNoise();later(()=>finishSpin(outcome),260);
+   }
+ },when));
+ later(()=>{$('lever').classList.remove('pulled')},390);
+}
+function finishSpin(keys){
+ lastResults=keys;
+ const three=keys[0]===keys[1]&&keys[1]===keys[2];
+ const p=three?BYKEY[keys[0]].points:0;
+ total+=p;if(p)winCount++;if(p===500)jackpotCount++;
+ hud();setSpinning(false);
+ if(p){
+  $('machine').classList.add('winLight');prizeSfx(p);
+  notice(p===500?'🎉 JACKPOT IPANEMA!':p===200?'✨ ACERTO ESPECIAL!':'🧀 COMBINAÇÃO VENCEDORA!', '+'+fmt(p)+' pontos — '+(p===500?'3 LOGOMARCAS IPANEMA': '3 '+BYKEY[keys[0]].name.toUpperCase())+' iguais!');
+  const r=$('resultHeadline');r.classList.remove('celebrate');void r.offsetWidth;r.classList.add('celebrate');
+ }else{loseSfx();notice('QUASE LÁ!','Os símbolos não combinaram desta vez.');}
+ if(round<3){later(()=>{hud();$('machine').classList.remove('winLight');notice('RODADA '+(round+1)+' DE 3','Puxe a alavanca para tentar novamente.');},1550)}
+ else later(endGame,2400);
+}
+function newGame(name){
+ clearTimers();stopGearNoise();hideModal();
+ currentPlayer=name.trim().slice(0,24);round=0;total=0;winCount=0;jackpotCount=0;isSpinning=false;startAt=performance.now();lastResults=['mussarela','prato','coelho'];
+ displayReels(lastResults);setSpinning(false);$('machine').classList.remove('winLight');hud();screen('game');startMusic();notice('A MÁQUINA ESTÁ PRONTA!','Puxe a alavanca para iniciar a rodada 1 de 3.');
+}
+function finishRank(duration){
+ const record={name:currentPlayer,points:total,jackpots:jackpotCount,hits:winCount,elapsedMs:duration,at:Date.now()};
+ let ranks=rankLoad().filter(x=>x&&x.name&&Number.isFinite(x.points));
+ const idx=ranks.findIndex(x=>x.name.toLocaleLowerCase('pt-BR')===currentPlayer.toLocaleLowerCase('pt-BR'));
+ if(idx!==-1){const prev=ranks[idx];if(prev.points>record.points||(prev.points===record.points&&prev.elapsedMs<=record.elapsedMs))return ranks;ranks.splice(idx,1)}
+ ranks.push(record);ranks.sort((a,b)=>b.points-a.points||a.elapsedMs-b.elapsedMs||a.at-b.at);
+ ranks=ranks.slice(0,10);try{localStorage.setItem(KEY_RANK,JSON.stringify(ranks));}catch(e){}return ranks;
+}
+function endGame(){
+ if($('game').hidden)return;stopMusic();let elapsedMs=Math.round(performance.now()-startAt);const list=finishRank(elapsedMs);
+ const rank=list.findIndex(x=>x.name===currentPlayer&&x.points===total);
+ showModal('<h2>🏆 PARTIDA ENCERRADA!</h2><p>Parabéns, <b>'+esc(currentPlayer)+'</b>! Você concluiu suas 3 rodadas.</p><div class="ruleTiles"><div class="ruleTile"><b>'+fmt(total)+'</b><small>PONTOS</small></div><div class="ruleTile"><b>'+winCount+'</b><small>ACERTOS</small></div><div class="ruleTile"><b>'+jackpotCount+'</b><small>JACKPOTS</small></div></div><p>'+(rank>=0?'Sua posição no ranking deste dispositivo: <b>'+ (rank+1) +'º lugar</b>':'Sua melhor pontuação anterior foi mantida.')+'</p><div class="modalActions"><button class="btn gold" id="resultAgain">↻ JOGAR DE NOVO</button><button class="btn" id="resultRank">🏆 RANKING</button><button class="btn wide" id="resultHome">⌂ CAPA</button></div>');
+ $('resultAgain').onclick=()=>{unlockAudio();newGame(currentPlayer)};
+ $('resultRank').onclick=showRanking;
+ $('resultHome').onclick=goHome;
+}
+function goHome(){if(isSpinning)return;clearTimers();stopGearNoise();stopMusic();hideModal();screen('cover');}
+function playerModal(){clickSfx();showModal('<h2>🎮 IDENTIFIQUE-SE</h2><p>Você terá <b>3 rodadas</b> para tentar formar três símbolos iguais. Não há apostas ou prêmios reais.</p><label for="playerInput">Nome do jogador</label><input id="playerInput" maxlength="24" class="field" placeholder="Digite seu nome" autocomplete="nickname"><p id="playerError" style="min-height:15px;color:#ffbad0"></p><div class="modalActions"><button class="btn gold" id="playerGo">CONTINUAR ▶</button><button class="btn" id="playerBack">VOLTAR</button></div>');
+ $('playerGo').onclick=()=>{const n=$('playerInput').value.trim().replace(/\s+/g,' ');if(n.length<2){$('playerError').textContent='Informe pelo menos 2 caracteres.';return}unlockAudio();showTutorial(()=>newGame(n));};
+ $('playerBack').onclick=hideModal;$('playerInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('playerGo').click()});
+}
+function showTutorial(done=null){
+ if(tutorialTimer){clearInterval(tutorialTimer);tutorialTimer=null}
+ const next=done||hideModal;
+ showModal('<h2>▶ COMO JOGAR</h2><p>Abaixe a alavanca, veja os três rolos girarem e tente conseguir <b>três produtos ou logomarcas iguais</b>. Você tem <b>três rodadas!</b></p><div class="demoBox"><div class="demoReels"><div class="demoReel" id="demo0">🧀</div><div class="demoReel" id="demo1">🥛</div><div class="demoReel" id="demo2">🧀</div></div><div class="demoBar"><i id="demoProgress"></i></div><p id="demoText" style="font-weight:850;min-height:36px;color:#ffe9ae">Puxe a alavanca para girar!</p></div><div class="modalActions"><button class="btn" id="demoReplay">↻ REVER</button><button class="btn gold" id="demoPlay">▶ '+(done?'JOGAR AGORA':'ENTENDI')+'</button></div>');
+ const repeat=()=>{
+  if(tutorialTimer){clearInterval(tutorialTimer);tutorialTimer=null}
+  const start=performance.now();let step=0;
+  tutorialTimer=setInterval(()=>{
+   if($overlay.hidden||!$('demo0')){clearInterval(tutorialTimer);tutorialTimer=null;return}
+   const t=(performance.now()-start)%8000;
+   $('demoProgress').style.width=Math.round((t/8000)*100)+'%';
+   if(t<1500){$('demoText').textContent='1. Abaixe a alavanca ⬇';['🧀','🥛','🧀'].forEach((s,i)=>{$('demo'+i).textContent=s;$('demo'+i).classList.remove('shake')})}
+   else if(t<4800){$('demoText').textContent='2. Os rolos giram e param um a um';for(let i=0;i<3;i++){$('demo'+i).classList.add('shake');if(++step%3===0)$('demo'+i).textContent=['🧀','🥛','⭐','🥣'][Math.floor(Math.random()*4)]}}
+   else if(t<6600){$('demoText').textContent='3. Três queijos iguais = ACERTO!';['🧀','🧀','🧀'].forEach((s,i)=>{$('demo'+i).textContent=s;$('demo'+i).classList.remove('shake')})}
+   else{$('demoText').textContent='JACKPOT: três logos Ipanema!';for(let i=0;i<3;i++){$('demo'+i).innerHTML='<img alt="Ipanema" src="'+BRAND+'" style="width:100%;height:49px;object-fit:contain">';$('demo'+i).classList.remove('shake')}}
+  },90)
+ };
+ $('demoReplay').onclick=repeat;$('demoPlay').onclick=()=>{if(tutorialTimer)clearInterval(tutorialTimer);tutorialTimer=null;next()};repeat();
+}
+function showRanking(){
+ clickSfx();let rows=rankLoad().sort((a,b)=>b.points-a.points||a.elapsedMs-b.elapsedMs);
+ const content=rows.length?'<table class="rankTable"><thead><tr><th>#</th><th>JOGADOR</th><th>PONTOS</th><th>JACKPOT</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+fmt(r.points)+'</td><td>'+r.jackpots+'</td></tr>').join('')+'</tbody></table>':'<p>Seja o primeiro a completar três rodadas!</p>';
+ showModal('<h2>🏆 TOP 10</h2><p>Ranking de demonstração salvo <b>neste navegador</b>. Classificação: maior pontuação; desempate por menor tempo.</p>'+content+'<div class="modalActions"><button class="btn gold wide" id="rankingClose">VOLTAR</button></div>');$('rankingClose').onclick=()=>{
+  if(round===3&& !$('game').hidden){endGame()}else hideModal();
+ };
+}
+function settingsModal(){
+ clickSfx();showModal('<h2>⚙ CONFIGURAÇÕES</h2><div class="settingRow"><strong><span>🎵 MÚSICA ARCADE</span><output id="musicVal">'+Math.round(settings.music*100)+'%</output></strong><input id="musicSlider" type="range" min="0" max="100" step="5" value="'+Math.round(settings.music*100)+'"></div><div class="settingRow"><strong><span>⚙ EFEITOS E ENGRENAGENS</span><output id="effectsVal">'+Math.round(settings.effects*100)+'%</output></strong><input id="effectsSlider" type="range" min="0" max="100" step="5" value="'+Math.round(settings.effects*100)+'"></div><div class="settingRow"><strong><span>🎯 NÍVEL DE ACERTO</span></strong><select id="difficulty" class="field"><option value="facil">Fácil — mais combinações</option><option value="normal">Normal — equilibrado</option><option value="dificil">Difícil — mais desafio</option></select><p style="font-size:11px;margin:8px 0 0">Os níveis ajustam as chances de combinações vencedoras, não a pontuação.</p></div><div class="modalActions"><button class="btn" id="muteBtn">'+(settings.mute?'🔇 ATIVAR SOM':'🔊 SILENCIAR')+'</button><button class="btn gold" id="settingsDone">SALVAR ✓</button></div>');
+ $('difficulty').value=settings.difficulty;
+ $('musicSlider').oninput=e=>{settings.music=clamp(e.target.value/100);$('musicVal').textContent=e.target.value+'%';saveSettings()};
+ $('effectsSlider').oninput=e=>{settings.effects=clamp(e.target.value/100);$('effectsVal').textContent=e.target.value+'%';if(gearNoise)gearNoise.gain.gain.value=settings.effects*.16;saveSettings()};
+ $('difficulty').onchange=e=>{settings.difficulty=e.target.value;saveSettings()};
+ $('muteBtn').onclick=()=>{settings.mute=!settings.mute;saveSettings();$('muteBtn').textContent=settings.mute?'🔇 ATIVAR SOM':'🔊 SILENCIAR';if(settings.mute)stopGearNoise()};
+ $('settingsDone').onclick=()=>{saveSettings();hideModal()};
+}
+function showPoints(){showModal('<h2>✨ NÍVEIS DE PRÊMIO</h2><div class="ruleTiles"><div class="ruleTile">🧀<small>3 IGUAIS: 100 PONTOS</small></div><div class="ruleTile">🧀<small>3 COALHO OU PARMESÃO: 200</small></div><div class="ruleTile"><img alt="Ipanema" src="'+BRAND+'" style="width:95%;max-height:45px"><small>3 LOGOS: 500 PONTOS</small></div></div><p>O resultado é definido por combinações geradas em cada rodada. As chances variam conforme a dificuldade escolhida, sem dinheiro real ou premiação comercial.</p><div class="modalActions"><button class="btn gold wide" id="pointsClose">ENTENDI</button></div>');$('pointsClose').onclick=hideModal}
+$('btnStart').onclick=playerModal;$('btnHow').onclick=()=>showTutorial();$('btnRanking').onclick=showRanking;$('btnSettings').onclick=settingsModal;$('btnAbout').onclick=showPoints;
+$('pullBtn').onclick=pull;$('lever').onclick=pull;$('lever').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pull()}};
+let touchY=null;$('lever').addEventListener('pointerdown',e=>{touchY=e.clientY});$('lever').addEventListener('pointerup',e=>{if(touchY!==null&&e.clientY-touchY>15){e.preventDefault();pull()}touchY=null});
+$('gameHome').onclick=()=>{if(!isSpinning)goHome()};$('gameSettings').onclick=settingsModal;$('gameHow').onclick=()=>{if(!isSpinning)showTutorial()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopGearNoise()}else if(!$('game').hidden&&!isSpinning&&!$overlay.hidden===false)startMusic()});
+load();displayReels(lastResults);screen('cover');
+})();
+</script>
+</body>
+</html>
