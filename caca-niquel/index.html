@@ -124,6 +124,7 @@ input[type=range]{width:100%;margin-top:11px;accent-color:#ffc45a}
 @media(max-width:390px){.view{gap:8px}.machineArea{padding-right:29px}.lever{right:-10px;transform:scale(.8);transform-origin:top right}.machine{border-width:7px;padding:14px 8px}.reel{height:128px}.hudCell{padding:8px 2px}.miniSlot{width:79%}.logoPlate{min-height:60px}.brandLogo{height:48px}.cover .orbit{height:32vh}.modal{padding:15px}}
 @media(prefers-reduced-motion:reduce){.orbit span,.orbit:before,#shell:before,.miniSlot:before,.machine:before{animation:none!important}}
 </style>
+<link rel="stylesheet" href="/machine-3d.css">
 </head>
 <body>
 <div id="app"><main id="shell">
@@ -145,9 +146,20 @@ input[type=range]{width:100%;margin-top:11px;accent-color:#ffc45a}
   <header class="topbar"><img class="smallLogo" alt="Ipanema Queijos" src="https://ipanemaqueijos.com.br/images/logo.svg"><div style="display:flex;gap:8px"><button class="iconBtn" id="gameSettings" title="Configurações">⚙</button><button class="iconBtn" id="gameHome" title="Voltar à capa">⌂</button></div></header>
   <h2 class="gameTitle">🎰 CAÇA-NÍQUEL IPANEMA</h2>
   <div class="hud"><div class="hudCell"><span>JOGADOR</span><strong id="hudPlayer" style="font-size:clamp(13px,3.3vw,19px);overflow:hidden;text-overflow:ellipsis">—</strong></div><div class="hudCell"><span>RODADA</span><strong id="hudRound">1/3</strong></div><div class="hudCell"><span>PONTOS</span><strong id="hudScore">0</strong></div></div>
-  <div class="machineArea">
-    <div class="machine" id="machine"><div class="machineHead">★ IPANEMA ★ QUEIJOS ★</div><div class="reels" id="reels"><div class="reel" id="reel0"></div><div class="reel" id="reel1"></div><div class="reel" id="reel2"></div></div><div class="payout">3 QUEIJOS IGUAIS = PRÊMIO · 3 LOGOS = JACKPOT</div></div>
+  <div class="machineArea" aria-label="Máquina caça-níquel Ipanema em estilo 3D azul-marinho e dourado">
+    <div class="cabinetArch" aria-hidden="true"></div>
+    <div class="cabinetSide" aria-hidden="true"></div>
+    <div class="cabinet">
+      <div class="machine" id="machine">
+        <div class="marquee3d"><img src="https://ipanemaqueijos.com.br/images/logo.svg" alt="Ipanema Queijos"></div>
+        <div class="reelWindow"><div class="reels" id="reels"><div class="reel" id="reel0"></div><div class="reel" id="reel1"></div><div class="reel" id="reel2"></div></div><div class="payline"></div></div>
+        <div class="slotShelf" aria-label="Painel decorativo e controles"><span class="slotKey"></span><span class="slotKey"></span><span class="slotKey"></span><span class="slotKey"></span><button type="button" class="slotKey" id="shelfHelp" aria-label="Como jogar"></button><button type="button" class="slotKey" id="shelfSettings" aria-label="Configurações"></button></div>
+        <div class="slotFront"><img src="https://ipanemaqueijos.com.br/images/logo.svg" alt="Ipanema Queijos"></div>
+      </div>
+    </div>
+    <div class="slotFooter" aria-hidden="true"></div>
     <div class="lever" id="lever" tabindex="0" role="button" aria-label="Abaixe a alavanca para girar os rolos"><div class="leverBase"></div><div class="leverRod"><div class="leverKnob"></div></div><span class="leverLabel">PUXE ↓</span></div>
+    <div class="slotLegend">3 QUEIJOS IGUAIS = ACERTO · 3 LOGOS = JACKPOT</div>
   </div>
   <div class="notice" aria-live="polite"><strong id="resultHeadline">PRONTO PARA GIRAR?</strong><span id="resultMessage">Puxe a alavanca para a primeira rodada!</span></div>
   <div class="gameBottom"><button class="pullBtn" id="pullBtn">🎰 PUXAR ALAVANCA</button><button class="iconBtn" id="gameHow" title="Como jogar">?</button></div>
@@ -232,7 +244,14 @@ function symbolHtml(key){
  '<div class="glyph">'+x.glyph+'</div>')+
  '<div class="name">'+esc(x.name)+'</div></div>';
 }
-function displayReels(keys){keys.forEach((x,i)=>{$('reel'+i).innerHTML=symbolHtml(x)});}
+function reelHtml(key,i){
+  const pool=availableSymbols();
+  const prev=pool[(i*11+6)%pool.length],next=pool[(i*7+15)%pool.length];
+  return '<div class="reelStrip"><div class="reelCell">'+symbolHtml(prev.key)+'</div>'+
+   '<div class="reelCell middle">'+symbolHtml(key)+'</div>'+
+   '<div class="reelCell">'+symbolHtml(next.key)+'</div></div>';
+}
+function displayReels(keys){keys.forEach((x,i)=>{$('reel'+i).innerHTML=reelHtml(x,i)});}
 function hud(){$('hudPlayer').textContent=currentPlayer;$('hudRound').textContent=Math.min(round+1,3)+'/3';$('hudScore').textContent=fmt(total)}
 function notice(h,m){$('resultHeadline').textContent=h;$('resultMessage').textContent=m}
 function ensureAudio(){if(!audioAllowed)return null;try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();return audioContext;}catch(e){return null}}
@@ -294,13 +313,13 @@ function pull(){
   for(let i=0;i<3;i++){
    if(stopped[i])continue;
    cycles[i]++;$('reel'+i).classList.add('spinning');
-   $('reel'+i).innerHTML=symbolHtml(randomChoice([BYKEY.logo,...availableSymbols()]).key);
+   $('reel'+i).innerHTML=reelHtml(randomChoice([BYKEY.logo,...availableSymbols()]).key,i);
   }
  },95);
  const finishAt=[1750,2280,2800];
  finishAt.forEach((when,i)=>later(()=>{
    synced.then(()=>{
-     stopped[i]=true;$('reel'+i).classList.remove('spinning');$('reel'+i).innerHTML=symbolHtml(outcome[i]);reelStopSfx(i);
+     stopped[i]=true;$('reel'+i).classList.remove('spinning');$('reel'+i).innerHTML=reelHtml(outcome[i],i);reelStopSfx(i);
      if(i===2){clearInterval(spinInterval);stopGearNoise();later(()=>finishSpin(outcome,serverSpin),260);}
    });
  },when));
@@ -404,7 +423,7 @@ function showPoints(){showModal('<h2>✨ NÍVEIS DE PRÊMIO</h2><div class="rule
 $('btnStart').onclick=playerModal;$('btnHow').onclick=()=>showTutorial();$('btnRanking').onclick=showRanking;$('btnSettings').onclick=settingsModal;$('btnAbout').onclick=showPoints;$('btnProducts').onclick=showProductGallery;
 $('pullBtn').onclick=pull;$('lever').onclick=pull;$('lever').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pull()}};
 let touchY=null;$('lever').addEventListener('pointerdown',e=>{touchY=e.clientY});$('lever').addEventListener('pointerup',e=>{if(touchY!==null&&e.clientY-touchY>15){e.preventDefault();pull()}touchY=null});
-$('gameHome').onclick=()=>{if(!isSpinning)goHome()};$('gameSettings').onclick=settingsModal;$('gameHow').onclick=()=>{if(!isSpinning)showTutorial()};
+$('gameHome').onclick=()=>{if(!isSpinning)goHome()};$('gameSettings').onclick=settingsModal;$('gameHow').onclick=()=>{if(!isSpinning)showTutorial()};$('shelfHelp').onclick=()=>{if(!isSpinning)showTutorial()};$('shelfSettings').onclick=settingsModal;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopGearNoise()}else if(!$('game').hidden&&!isSpinning&&$overlay.hidden)startMusic()});
 load();loadCatalog();displayReels(lastResults);screen('cover');
 })();
