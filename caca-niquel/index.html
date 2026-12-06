@@ -154,6 +154,21 @@ input[type=range]{width:100%;margin-top:11px;accent-color:#ffc45a}
 'use strict';
 const $=id=>document.getElementById(id);
 const BRAND='https://ipanemaqueijos.com.br/images/logo.svg';
+const DB='https://lmumyncrigvbfspczudu.supabase.co';
+const PUBLIC_KEY='sb_publishable_2A6Ur8vPkKL0IEigRNN8hg_aseEENcY';
+async function api(path,body){
+ const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),9000);
+ try{
+  const response=await fetch(DB+'/rest/v1/'+path,{method:body?'POST':'GET',
+   headers:{'apikey':PUBLIC_KEY,'Content-Type':'application/json','Accept':'application/json'},
+   body:body?JSON.stringify(body):undefined,signal:controller.signal});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  return await response.json();
+ }finally{clearTimeout(timeout)}
+}
+async function rpc(name,args){return api('rpc/'+name,args)}
+async function getGlobalRank(){return api('ipanema_slot_top10?select=player_name,points,jackpots,hits,elapsed_ms&order=points.desc,elapsed_ms.asc&limit=10')}
+
 const ITEMS=[
  {key:'logo',name:'Logo Ipanema',glyph:'⭐',type:'jackpot',points:500},
  {key:'coelho',name:'Coalho',glyph:'🧀',type:'premium',points:200},
@@ -172,6 +187,7 @@ const DIFFICULTIES={
 };
 const $overlay=$('overlay'),$modal=$('modal');
 let currentPlayer='',round=0,total=0,winCount=0,jackpotCount=0,isSpinning=false,startAt=0;
+let onlineSession=null,onlinePending=false,lastServerResult=null;
 let lastResults=['mussarela','prato','coelho'],timers=[],musicTimer=null,gearTimer=null,audioContext=null,gearNoise=null,audioAllowed=false;
 let tutorialTimer=null,settings={music:0.58,effects:0.76,difficulty:'normal',mute:false};
 const fmt=x=>Number(x).toLocaleString('pt-BR');
@@ -235,9 +251,14 @@ function winOutcome(){
 }
 function setSpinning(on){isSpinning=on;$('pullBtn').disabled=on;$('lever').setAttribute('aria-disabled',on?'true':'false');$('reels').classList.toggle('busy',on);if(!on){$('lever').classList.remove('pulled')}}
 function pull(){
- if(isSpinning||round>=3||$('game').hidden||!$overlay.hidden)return;
+ if(isSpinning||onlinePending||round>=3||$('game').hidden||!$overlay.hidden)return;
  unlockAudio();leverSfx();$('lever').classList.add('pulled');$('machine').classList.remove('winLight');
- const outcome=winOutcome();round++;hud();setSpinning(true);notice('OS ROLOS ESTÃO GIRANDO','Acompanhe a parada de cada rolo...');
+ const outcome=winOutcome();let serverSpin=null;
+ const synced=onlineSession?rpc('ipanema_slot_spin',{p_session_id:onlineSession})
+  .then(data=>{if(Array.isArray(data.symbols)&&data.symbols.length===3){serverSpin=data;outcome.splice(0,3,...data.symbols)}})
+  .catch(()=>{onlineSession=null;notice('MODO SEM CONEXÃO','A rodada continuará neste aparelho.');})
+  :Promise.resolve();
+ round++;hud();setSpinning(true);notice('OS ROLOS ESTÃO GIRANDO','Acompanhe a parada de cada rolo...');
  const cycles=[0,0,0],stopped=[false,false,false],start=performance.now();
  startGearNoise();const spinInterval=setInterval(()=>{
   for(let i=0;i<3;i++){
@@ -248,18 +269,19 @@ function pull(){
  },95);
  const finishAt=[1750,2280,2800];
  finishAt.forEach((when,i)=>later(()=>{
-   stopped[i]=true;$('reel'+i).classList.remove('spinning');$('reel'+i).innerHTML=symbolHtml(outcome[i]);reelStopSfx(i);
-   if(i===2){
-     clearInterval(spinInterval);stopGearNoise();later(()=>finishSpin(outcome),260);
-   }
+   synced.then(()=>{
+     stopped[i]=true;$('reel'+i).classList.remove('spinning');$('reel'+i).innerHTML=symbolHtml(outcome[i]);reelStopSfx(i);
+     if(i===2){clearInterval(spinInterval);stopGearNoise();later(()=>finishSpin(outcome,serverSpin),260);}
+   });
  },when));
  later(()=>{$('lever').classList.remove('pulled')},390);
 }
-function finishSpin(keys){
- lastResults=keys;
+function finishSpin(keys,serverSpin=null){
+ lastResults=keys;lastServerResult=serverSpin;
  const three=keys[0]===keys[1]&&keys[1]===keys[2];
- const p=three?BYKEY[keys[0]].points:0;
- total+=p;if(p)winCount++;if(p===500)jackpotCount++;
+ const p=serverSpin?serverSpin.points:(three?BYKEY[keys[0]].points:0);
+ if(serverSpin){total=serverSpin.total;winCount=serverSpin.hits;jackpotCount=serverSpin.jackpots;}
+ else{total+=p;if(p)winCount++;if(p===500)jackpotCount++;}
  hud();setSpinning(false);
  if(p){
   $('machine').classList.add('winLight');prizeSfx(p);
@@ -271,8 +293,14 @@ function finishSpin(keys){
 }
 function newGame(name){
  clearTimers();stopGearNoise();hideModal();
- currentPlayer=name.trim().slice(0,24);round=0;total=0;winCount=0;jackpotCount=0;isSpinning=false;startAt=performance.now();lastResults=['mussarela','prato','coelho'];
- displayReels(lastResults);setSpinning(false);$('machine').classList.remove('winLight');hud();screen('game');startMusic();notice('A MÁQUINA ESTÁ PRONTA!','Puxe a alavanca para iniciar a rodada 1 de 3.');
+ currentPlayer=name.trim().slice(0,24);round=0;total=0;winCount=0;jackpotCount=0;isSpinning=false;startAt=performance.now();lastResults=['mussarela','prato','coelho'];onlineSession=null;lastServerResult=null;onlinePending=true;
+ displayReels(lastResults);setSpinning(false);$('machine').classList.remove('winLight');hud();screen('game');startMusic();
+ $('pullBtn').disabled=true;notice('CONECTANDO AO RANKING...','Preparando sua partida de três rodadas.');
+ rpc('ipanema_slot_begin',{p_player_name:currentPlayer,p_difficulty:settings.difficulty})
+  .then(session=>{onlineSession=session;onlinePending=false;$('pullBtn').disabled=false;
+    notice('A MÁQUINA ESTÁ PRONTA!','Puxe a alavanca para iniciar a rodada 1 de 3.');})
+  .catch(()=>{onlineSession=null;onlinePending=false;$('pullBtn').disabled=false;
+    notice('MODO OFFLINE','Sem conexão com ranking universal. Você ainda pode jogar.');});
 }
 function finishRank(duration){
  const record={name:currentPlayer,points:total,jackpots:jackpotCount,hits:winCount,elapsedMs:duration,at:Date.now()};
@@ -285,7 +313,8 @@ function finishRank(duration){
 function endGame(){
  if($('game').hidden)return;stopMusic();let elapsedMs=Math.round(performance.now()-startAt);const list=finishRank(elapsedMs);
  const rank=list.findIndex(x=>x.name===currentPlayer&&x.points===total);
- showModal('<h2>🏆 PARTIDA ENCERRADA!</h2><p>Parabéns, <b>'+esc(currentPlayer)+'</b>! Você concluiu suas 3 rodadas.</p><div class="ruleTiles"><div class="ruleTile"><b>'+fmt(total)+'</b><small>PONTOS</small></div><div class="ruleTile"><b>'+winCount+'</b><small>ACERTOS</small></div><div class="ruleTile"><b>'+jackpotCount+'</b><small>JACKPOTS</small></div></div><p>'+(rank>=0?'Sua posição no ranking deste dispositivo: <b>'+ (rank+1) +'º lugar</b>':'Sua melhor pontuação anterior foi mantida.')+'</p><div class="modalActions"><button class="btn gold" id="resultAgain">↻ JOGAR DE NOVO</button><button class="btn" id="resultRank">🏆 RANKING</button><button class="btn wide" id="resultHome">⌂ CAPA</button></div>');
+ const onlineRank=lastServerResult&&lastServerResult.finished&&lastServerResult.position;
+ showModal('<h2>🏆 PARTIDA ENCERRADA!</h2><p>Parabéns, <b>'+esc(currentPlayer)+'</b>! Você concluiu suas 3 rodadas.</p><div class="ruleTiles"><div class="ruleTile"><b>'+fmt(total)+'</b><small>PONTOS</small></div><div class="ruleTile"><b>'+winCount+'</b><small>ACERTOS</small></div><div class="ruleTile"><b>'+jackpotCount+'</b><small>JACKPOTS</small></div></div><p>'+(onlineRank?'Sua posição no ranking universal: <b>'+onlineRank+'º lugar</b>':onlineSession?'Partida registrada no ranking universal.':'Pontuação salva neste dispositivo (offline).')+'</p><div class="modalActions"><button class="btn gold" id="resultAgain">↻ JOGAR DE NOVO</button><button class="btn" id="resultRank">🏆 RANKING</button><button class="btn wide" id="resultHome">⌂ CAPA</button></div>');
  $('resultAgain').onclick=()=>{unlockAudio();newGame(currentPlayer)};
  $('resultRank').onclick=showRanking;
  $('resultHome').onclick=goHome;
@@ -314,12 +343,17 @@ function showTutorial(done=null){
  };
  $('demoReplay').onclick=repeat;$('demoPlay').onclick=()=>{if(tutorialTimer)clearInterval(tutorialTimer);tutorialTimer=null;next()};repeat();
 }
-function showRanking(){
- clickSfx();let rows=rankLoad().sort((a,b)=>b.points-a.points||a.elapsedMs-b.elapsedMs);
- const content=rows.length?'<table class="rankTable"><thead><tr><th>#</th><th>JOGADOR</th><th>PONTOS</th><th>JACKPOT</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+'</td><td>'+fmt(r.points)+'</td><td>'+r.jackpots+'</td></tr>').join('')+'</tbody></table>':'<p>Seja o primeiro a completar três rodadas!</p>';
- showModal('<h2>🏆 TOP 10</h2><p>Ranking de demonstração salvo <b>neste navegador</b>. Classificação: maior pontuação; desempate por menor tempo.</p>'+content+'<div class="modalActions"><button class="btn gold wide" id="rankingClose">VOLTAR</button></div>');$('rankingClose').onclick=()=>{
-  if(round===3&& !$('game').hidden){endGame()}else hideModal();
- };
+async function showRanking(){
+ clickSfx();
+ showModal('<h2>🏆 TOP 10 UNIVERSAL</h2><p>Carregando os melhores resultados da Ipanema...</p><div class="modalActions"><button class="btn gold wide" id="rankingClose">VOLTAR</button></div>');
+ let rows=[],online=true;
+ try{rows=await getGlobalRank()}catch(e){online=false;rows=rankLoad().sort((a,b)=>b.points-a.points||a.elapsedMs-b.elapsedMs)}
+ if($overlay.hidden||!$('rankingClose'))return;
+ const content=rows.length?'<table class="rankTable"><thead><tr><th>#</th><th>JOGADOR</th><th>PONTOS</th><th>JACKPOT</th></tr></thead><tbody>'+
+ rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.player_name||r.name)+'</td><td>'+fmt(r.points)+'</td><td>'+r.jackpots+'</td></tr>').join('')+'</tbody></table>':'<p>Seja o primeiro a completar três rodadas!</p>';
+ showModal('<h2>🏆 TOP 10 '+(online?'UNIVERSAL':'LOCAL')+'</h2><p>'+(online?'Classificação online: maior pontuação, depois menor tempo. O nome TESTE não aparece no ranking.':'Sem conexão com o ranking online. Exibindo resultados deste aparelho.')+'</p>'+content+
+ '<div class="modalActions"><button class="btn gold wide" id="rankingClose">VOLTAR</button></div>');
+ $('rankingClose').onclick=()=>{if(round===3&&!$('game').hidden)endGame();else hideModal()};
 }
 function settingsModal(){
  clickSfx();showModal('<h2>⚙ CONFIGURAÇÕES</h2><div class="settingRow"><strong><span>🎵 MÚSICA ARCADE</span><output id="musicVal">'+Math.round(settings.music*100)+'%</output></strong><input id="musicSlider" type="range" min="0" max="100" step="5" value="'+Math.round(settings.music*100)+'"></div><div class="settingRow"><strong><span>⚙ EFEITOS E ENGRENAGENS</span><output id="effectsVal">'+Math.round(settings.effects*100)+'%</output></strong><input id="effectsSlider" type="range" min="0" max="100" step="5" value="'+Math.round(settings.effects*100)+'"></div><div class="settingRow"><strong><span>🎯 NÍVEL DE ACERTO</span></strong><select id="difficulty" class="field"><option value="facil">Fácil — mais combinações</option><option value="normal">Normal — equilibrado</option><option value="dificil">Difícil — mais desafio</option></select><p style="font-size:11px;margin:8px 0 0">Os níveis ajustam as chances de combinações vencedoras, não a pontuação.</p></div><div class="modalActions"><button class="btn" id="muteBtn">'+(settings.mute?'🔇 ATIVAR SOM':'🔊 SILENCIAR')+'</button><button class="btn gold" id="settingsDone">SALVAR ✓</button></div>');
@@ -335,7 +369,7 @@ $('btnStart').onclick=playerModal;$('btnHow').onclick=()=>showTutorial();$('btnR
 $('pullBtn').onclick=pull;$('lever').onclick=pull;$('lever').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pull()}};
 let touchY=null;$('lever').addEventListener('pointerdown',e=>{touchY=e.clientY});$('lever').addEventListener('pointerup',e=>{if(touchY!==null&&e.clientY-touchY>15){e.preventDefault();pull()}touchY=null});
 $('gameHome').onclick=()=>{if(!isSpinning)goHome()};$('gameSettings').onclick=settingsModal;$('gameHow').onclick=()=>{if(!isSpinning)showTutorial()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopGearNoise()}else if(!$('game').hidden&&!isSpinning&&!$overlay.hidden===false)startMusic()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMusic();stopGearNoise()}else if(!$('game').hidden&&!isSpinning&&$overlay.hidden)startMusic()});
 load();displayReels(lastResults);screen('cover');
 })();
 </script>
