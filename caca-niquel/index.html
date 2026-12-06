@@ -125,10 +125,19 @@ input[type=range]{width:100%;margin-top:11px;accent-color:#ffc45a}
 @media(prefers-reduced-motion:reduce){.orbit span,.orbit:before,#shell:before,.miniSlot:before,.machine:before{animation:none!important}}
 </style>
 <link rel="stylesheet" href="/machine-3d.css">
+<link rel="stylesheet" href="/cover-cassino.css">
 </head>
 <body>
 <div id="app"><main id="shell">
-<section class="view cover" id="cover">
+<section class="view cover casinoArtCover" id="cover">
+  <div class="casinoPoster" role="group" aria-label="Capa do Caça-Níquel Ipanema Queijos">
+    <img class="casinoPosterImage" src="/capa-cassino-ipanema.png" alt="Caça-níquel premiado Ipanema, máquina azul-marinho e dourada com produtos reais, efeitos luminosos e menu de jogo" draggable="false">
+    <button type="button" id="casinoStart" class="casinoHotspot start" aria-label="Jogar agora — Iniciar partida">Jogar agora</button>
+    <button type="button" id="casinoHow" class="casinoHotspot menu how" aria-label="Como jogar">Como jogar</button>
+    <button type="button" id="casinoRanking" class="casinoHotspot menu rank" aria-label="Ranking Top 10">Ranking</button>
+    <button type="button" id="casinoSettings" class="casinoHotspot menu settings" aria-label="Configurações">Configurações</button>
+    <button type="button" id="casinoProducts" class="casinoHotspot menu products" aria-label="Produtos Ipanema">Produtos Ipanema</button>
+  </div>
   <div class="logoPlate"><img class="brandLogo" alt="Ipanema Queijos" src="https://ipanemaqueijos.com.br/images/logo.svg" onerror="this.hidden=true;this.nextElementSibling.style.display='block'"><span class="brandFallback">ipanema</span></div>
   <div class="headline"><h1><small>LSG GAME STUDIO APRESENTA</small>CAÇA-NÍQUEL<br><b>PREMIADO</b></h1><p class="tagline">3 RODADAS · QUEIJOS · JACKPOT</p></div>
   <div class="orbit" aria-hidden="true"><span class="o1">🧀</span><span class="o2">✨</span><span class="o3">🥛</span><span class="o4">🏆</span><div class="miniSlot"><div class="miniTitle">IPANEMA ★ 777</div><div class="miniCells"><div>🧀</div><div>🧀</div><div>🧀</div></div></div></div>
@@ -420,6 +429,9 @@ async function showProductGallery(){
  $('productsClose').onclick=hideModal;
 }
 function showPoints(){showModal('<h2>✨ NÍVEIS DE PRÊMIO</h2><div class="ruleTiles"><div class="ruleTile">🧀<small>3 IGUAIS: 100 PONTOS</small></div><div class="ruleTile">🧀<small>3 COALHO OU PARMESÃO: 200</small></div><div class="ruleTile"><img alt="Ipanema" src="'+BRAND+'" style="width:95%;max-height:45px"><small>3 LOGOS: 500 PONTOS</small></div></div><p>O resultado é definido por combinações geradas em cada rodada. As chances variam conforme a dificuldade escolhida, sem dinheiro real ou premiação comercial.</p><div class="modalActions"><button class="btn gold wide" id="pointsClose">ENTENDI</button></div>');$('pointsClose').onclick=hideModal}
+for(const [proxy,target] of [['casinoStart','btnStart'],['casinoHow','btnHow'],['casinoRanking','btnRanking'],['casinoSettings','btnSettings'],['casinoProducts','btnProducts']]){
+  $(proxy).addEventListener('click',()=>$(target).click());
+}
 $('btnStart').onclick=playerModal;$('btnHow').onclick=()=>showTutorial();$('btnRanking').onclick=showRanking;$('btnSettings').onclick=settingsModal;$('btnAbout').onclick=showPoints;$('btnProducts').onclick=showProductGallery;
 $('pullBtn').onclick=pull;$('lever').onclick=pull;$('lever').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pull()}};
 let touchY=null;$('lever').addEventListener('pointerdown',e=>{touchY=e.clientY});$('lever').addEventListener('pointerup',e=>{if(touchY!==null&&e.clientY-touchY>15){e.preventDefault();pull()}touchY=null});

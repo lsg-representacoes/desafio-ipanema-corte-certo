@@ -1,0 +1,118 @@
+/* Capa oficial CAÇA-NÍQUEL IPANEMA — LSG GAME STUDIO 360 — v3.
+   Artwork supplied and approved by the user; the overlaid controls are live HTML.
+   The cover is separate from the game, so reels, scores, timer and sound stay intact. */
+#cover.casinoArtCover {
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:0;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 34%, #16468a 0%,#091c54 58%,#03102e 100%);
+}
+#cover.casinoArtCover[hidden]{display:none!important;}
+#cover.casinoArtCover > :not(.casinoPoster){display:none!important;}
+.casinoPoster{
+  width:min(100%,calc(100dvh * 0.75));
+  height:100%;
+  min-height:0;
+  max-width:760px;
+  position:relative;
+  flex:none;
+  overflow:hidden;
+  isolation:isolate;
+  background:#072254;
+  box-shadow:0 0 80px #050b24,0 0 25px #0f6be737;
+}
+.casinoPosterImage{
+  display:block;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  user-select:none;
+  -webkit-user-drag:none;
+  pointer-events:none;
+}
+.casinoPoster::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-70%;
+  width:38%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+  opacity:.42;
+  transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,#b7eaff34,transparent);
+  animation:casinoShimmer 7.8s ease-in-out infinite;
+}
+@keyframes casinoShimmer{
+  0%,18%{left:-70%;opacity:0}
+  24%{opacity:.35}
+  46%{left:130%;opacity:0}
+  100%{left:130%;opacity:0}
+}
+.casinoPoster::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:radial-gradient(circle at 45% 4%,#fff7b610 0%,transparent 16%);
+  animation:casinoGlow 2.4s ease-in-out infinite alternate;
+}
+@keyframes casinoGlow{to{opacity:.25}}
+.casinoHotspot{
+  position:absolute;
+  z-index:5;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  touch-action:manipulation;
+  color:transparent;
+  text-indent:-9999px;
+  white-space:nowrap;
+  overflow:hidden;
+  border-radius:17px;
+  outline-offset:1px;
+  -webkit-tap-highlight-color:#ffffff38;
+}
+.casinoHotspot:focus-visible{
+  outline:3px solid #fff9b3;
+  background:#ffffff16;
+}
+.casinoHotspot:active{
+  background:#ffffff18;
+  box-shadow:inset 0 0 24px #d1ff9c66;
+}
+.casinoHotspot.start{
+  top:72.2%;
+  left:22.8%;
+  width:55.2%;
+  height:10.4%;
+  border-radius:999px;
+}
+.casinoHotspot.menu{top:83.2%;height:13%;width:22%;}
+.casinoHotspot.how{left:4.4%;}
+.casinoHotspot.rank{left:27.1%;}
+.casinoHotspot.settings{left:51%;}
+.casinoHotspot.products{left:75.1%;width:21.6%;}
+@media (max-width:600px) and (max-aspect-ratio:3/5){
+  .casinoPoster{width:100%;max-width:none;}
+}
+@media (orientation:landscape) and (max-height:640px){
+  #cover.casinoArtCover{display:flex;justify-content:center;align-items:center;padding:0;}
+  .casinoPoster{height:100%;width:min(100%,calc(100dvh * .75));max-width:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .casinoPoster::before,.casinoPoster::after{animation:none!important;}
+}
