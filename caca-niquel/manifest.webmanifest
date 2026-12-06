@@ -1,0 +1,19 @@
+{
+  "name": "Ipanema Queijos — Caça-Níquel Premiado",
+  "short_name": "Ipanema Slots",
+  "description": "Jogo promocional gratuito Ipanema Queijos",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071e48",
+  "theme_color": "#071e48",
+  "icons": [
+    {
+      "src": "https://ipanemaqueijos.com.br/images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
