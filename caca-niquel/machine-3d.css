@@ -88,3 +88,44 @@
  .slotLegend{bottom:0;}
 }
 @media (prefers-reduced-motion:reduce){.marquee3d:before,.marquee3d:after{animation:none;}}
+
+
+/* LSG — máquina ampliada; indicadores superiores preservados.
+   Avisos inferiores sem caixa visual; feedback continua disponível para leitores de tela. */
+#game{gap:7px;padding:8px clamp(6px,1.4vmin,14px) 12px;align-items:center;}
+#game .topbar,#game .hud{max-width:740px;flex-shrink:0;}
+#game .gameTitle,#game .gameBottom{flex-shrink:0;}
+#game .slotLegend,#game #statusNote{display:none;}
+#game .notice{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;border:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;}
+#game .machineArea{width:min(100%,740px,calc((100dvh - 190px)*.94));max-width:740px;aspect-ratio:.94/1;min-height:0;max-height:none;flex:none;margin:7px auto 10px;}
+#game .cabinet{left:2%;top:6%;width:84%;height:92%;}
+#game .cabinetSide{right:3%;top:11%;height:86%;}
+#game .cabinetArch{top:-1%;left:25%;width:51%;}
+#game .marquee3d{top:4%;height:23%;left:5%;width:90%;}
+#game .reelWindow{top:29%;left:4%;width:92%;height:48%;padding:1.6%;}
+#game .reelCell.middle .symbol .productImg{width:97%;height:79%;}
+#game .reelCell.middle .symbol.logoSym img{width:98%;height:79%;}
+#game .reelCell .symbol .name{max-height:20%;}
+#game .slotShelf{top:79%;height:8%;left:4%;width:92%;}
+#game .slotFront{top:89%;height:9%;left:6%;width:88%;}
+#game .slotFooter{top:98%;left:3%;width:91%;height:2.4%;}
+#game .machineArea .lever{right:0;top:27%;width:15%;height:48%;}
+#game .gameBottom{max-width:740px;margin:0 auto;}
+@media (orientation:landscape) and (min-width:700px){
+ #shell:has(#game:not([hidden])){width:min(100%,1250px);max-width:1250px;}
+ #game{display:grid;grid-template-columns:minmax(180px,.45fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px 14px;padding:12px 15px 15px;align-items:center;}
+ #game .topbar{grid-column:1;grid-row:1;}
+ #game .gameTitle{grid-column:1;grid-row:2;}
+ #game .hud{grid-column:1;grid-row:3;display:flex;flex-direction:column;align-self:center;}
+ #game .machineArea{grid-column:2;grid-row:1/5;width:min(100%,900px,calc((100dvh - 34px)*1.15))!important;max-width:900px!important;max-height:none;aspect-ratio:1.15/1;align-self:center;justify-self:center;margin:0;}
+ #game .gameBottom{grid-column:1;grid-row:4;justify-self:center;}
+ #game .pullBtn{padding:8px 5px;font-size:clamp(11px,2vmin,16px);}
+ #game .smallLogo{width:min(145px,45%);}
+}
+@media (orientation:portrait) and (max-height:620px){
+ #game .machineArea{width:min(100%,calc((100dvh - 172px)*.94));}
+ #game .hudCell{padding:4px 2px;}
+ #game .gameTitle{font-size:15px;}
+ #game .topbar .smallLogo,#game .topbar .iconBtn{height:36px;}
+ #game .pullBtn{min-height:41px;padding:8px;}
+}
