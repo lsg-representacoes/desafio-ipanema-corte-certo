@@ -129,3 +129,95 @@
  #game .topbar .smallLogo,#game .topbar .iconBtn{height:36px;}
  #game .pullBtn{min-height:41px;padding:8px;}
 }
+
+
+/* LSG — cabine frontal Ipanema, inspirada na referência azul e ouro.
+   Todos os rolos, botões e alavanca continuam sendo elementos interativos. */
+#game .machineArea{
+ --metal:linear-gradient(112deg,#74410b 0%,#d9a341 7%,#fff3bc 13%,#bd7b20 20%,#ffdf8a 31%,#8b4b0b 45%,#ffedab 54%,#c78a2d 66%,#fff1b5 77%,#b77a22 87%,#f5c66e 95%,#805016);
+ --gold-edge:clamp(5px,1.25vmin,12px);
+ aspect-ratio:.91/1;
+ width:min(100%,740px,calc((100dvh - 202px)*.91));
+ margin:9px auto 11px;
+}
+#game .machineArea::before{left:0%;right:8%;bottom:-1%;height:4%;filter:blur(8px);}
+#game .cabinetSide{display:none;}
+#game .cabinetArch{
+ left:25%;top:0;width:44%;height:22%;border:var(--gold-edge) solid transparent;
+ border-radius:50% 50% 0 0;
+ background:radial-gradient(ellipse at 50% 10%,#2678cf,#0b326d 65%,#071939) padding-box,var(--metal) border-box;
+ box-shadow:0 0 0 1px #ffe7aa,0 2px 8px #000b,inset 0 3px 6px #0008;
+}
+#game .cabinet{
+ transform:none;left:1%;top:7%;width:88%;height:90%;
+ border:var(--gold-edge) solid transparent;border-radius:5% 5% 3% 3% / 4% 4% 2% 2%;
+ background:linear-gradient(90deg,#061d49,#1756a8 11%,#08265c 50%,#1756a8 89%,#061d49) padding-box,var(--metal) border-box;
+ box-shadow:0 0 0 1px #ffdfa1,0 2px 0 3px #75420b,0 9px 20px #000a,inset 0 0 0 2px #fff0bb;
+}
+#game .cabinet .machine{border-radius:inherit;}
+#game .cabinet .machine::after{display:none;}
+#game .marquee3d{
+ left:3%;width:94%;top:2%;height:28%;
+ border:var(--gold-edge) solid transparent;border-radius:5% / 12%;
+ background:radial-gradient(ellipse at 50% 49%,#fffbe7 0%,#ffe9a6 42%,#e6ad45 77%,#9b510d 100%) padding-box,var(--metal) border-box;
+ box-shadow:0 0 0 1px #6c3c0b,0 2px 0 2px #ffdf83,inset 0 0 0 2px #fff5ca,inset 0 0 20px #81440e,0 5px 8px #0007;
+}
+#game .marquee3d::before{
+ inset:0;opacity:1;border:0;border-radius:inherit;
+ background:
+ radial-gradient(circle,#fffef0 0 12%,#fff0a6 17%,#ffbc37 26%,#ffb32b55 39%,transparent 58%) top left/9% 15% repeat-x,
+ radial-gradient(circle,#fffef0 0 12%,#fff0a6 17%,#ffbc37 26%,#ffb32b55 39%,transparent 58%) bottom left/9% 15% repeat-x,
+ radial-gradient(circle,#fffef0 0 12%,#fff0a6 17%,#ffbc37 26%,#ffb32b55 39%,transparent 58%) left top/7% 18% repeat-y,
+ radial-gradient(circle,#fffef0 0 12%,#fff0a6 17%,#ffbc37 26%,#ffb32b55 39%,transparent 58%) right top/7% 18% repeat-y;
+ box-shadow:none;animation:lightFlicker 1.3s steps(2) infinite;
+}
+#game .marquee3d::after{inset:12% 8%;border:1px solid #fff2be;box-shadow:0 0 0 2px #ae721f80,inset 0 0 10px #fff4c2;animation:none;}
+#game .marquee3d img{width:82%;height:74%;max-width:82%;max-height:74%;object-fit:contain;filter:drop-shadow(0 2px 1px #fff8);}
+#game .reelWindow{
+ top:33%;left:3%;width:94%;height:42%;
+ border:var(--gold-edge) solid transparent;border-radius:3% / 5%;padding:1.5%;
+ background:linear-gradient(#2b180b,#060b18 20%,#080b17 80%,#45290d) padding-box,var(--metal) border-box;
+ box-shadow:0 0 0 1px #fff1b5,inset 0 0 0 2px #75440e,inset 0 0 15px #000,0 4px 8px #0008;
+}
+#game .reels{gap:clamp(2px,.6vmin,5px);padding:0;background:var(--metal);border-radius:5px;box-shadow:none;}
+#game .reel{background:linear-gradient(180deg,#8b6e51 0%,#f7eedc 16%,#fffdf5 46%,#fffdf5 55%,#f0e2c9 84%,#92704c 100%);border:0;box-shadow:inset 2px 0 5px #57401c80,inset -2px 0 5px #57401c80;}
+#game .reel:nth-child(n+2){border-left:0;}
+#game .reelStrip{grid-template-rows:27% 46% 27%;}
+#game .reelCell.middle{background:linear-gradient(90deg,#f1e9da,#fffdf6 18% 82%,#f1e9da);border-block:1px solid #d6bc8a80;box-shadow:none;}
+#game .reelCell.middle .symbol .productImg,#game .reelCell.middle .symbol.logoSym img{width:96%;height:80%;max-height:none;object-fit:contain;}
+#game .reelCell:not(.middle) .symbol img{width:88%;height:94%;max-height:100%;}
+#game .reel:before,#game .reel:after{height:12%;}
+#game .reel:before{background:linear-gradient(#38200d88,transparent);}
+#game .reel:after{background:linear-gradient(transparent,#38200d88);}
+#game .payline{left:0;right:0;height:1px;background:#e5b74d70;box-shadow:0 0 4px #ffc96b80;}
+#game .slotShelf{
+ top:77%;left:2%;width:96%;height:8%;transform:none;border:var(--gold-edge) solid transparent;border-radius:4% / 25%;
+ background:linear-gradient(#184c96,#061d4d) padding-box,var(--metal) border-box;
+ padding:0 3%;box-shadow:0 2px 0 #ffdf93,0 4px 0 #73400d,0 7px 9px #0008;
+}
+#game .slotShelf .slotKey{width:12%;height:72%;aspect-ratio:auto;max-height:none;border:clamp(1px,.3vmin,3px) solid #dba747;border-radius:50%;background:radial-gradient(ellipse at 42% 30%,#fff,#f0f1f3 53%,#9da1a9 85%);box-shadow:0 2px 0 #825117,0 3px 3px #000a,inset 0 1px 2px #fff;}
+#game .slotFront{
+ top:87%;left:3%;width:94%;height:12%;border:var(--gold-edge) solid transparent;border-radius:4% / 18%;
+ background:radial-gradient(ellipse at 50% 30%,#216bc6,#0a327b 55%,#041b4a) padding-box,var(--metal) border-box;
+ box-shadow:0 0 0 1px #ffdb7c,inset 0 0 0 1px #f7d788,inset 0 0 12px #0007;
+}
+#game .slotFront img{width:72%;height:90%;max-height:90%;object-fit:contain;}
+#game .slotFront::before,#game .slotFront::after{width:clamp(3px,1vmin,8px);height:clamp(3px,1vmin,8px);top:12%;background:radial-gradient(circle at 30% 30%,#fff8bd,#f0b747 40%,#6e3908);box-shadow:0 1px 2px #000;}
+#game .slotFooter{left:0%;width:90%;top:97%;height:3%;background:var(--metal);border-radius:0 0 5px 5px;box-shadow:0 2px 0 #7c440b,0 4px 8px #0008;}
+#game .machineArea .lever{right:0;top:33%;width:13%;height:43%;}
+#game .machineArea .leverBase{left:0%;top:65%;width:79%;height:22%;border:clamp(3px,.7vmin,6px) solid #e4b358;background:linear-gradient(90deg,#75410e,#fff1af 22%,#c1892e 48%,#7c430b 68%,#ffd77e 88%,#a56919);box-shadow:0 0 0 1px #774208,0 3px 6px #000b,inset 0 0 4px #6c350a;}
+#game .machineArea .leverRod{left:41%;top:10%;width:15%;height:65%;transform:rotate(10deg);background:linear-gradient(90deg,#92550e,#ffe39c 32%,#fff1b4 46%,#b9771b 65%,#71400d);box-shadow:1px 2px 3px #0009;}
+#game .machineArea .leverKnob{width:320%;left:-110%;top:-8%;background:radial-gradient(circle at 29% 19%,#fff1e3 0%,#ff8a83 8%,#ee2c30 26%,#bb0016 58%,#650512 91%);}
+#game .machineArea .lever.pulled .leverRod{transform:rotate(50deg) translateY(7%);}
+#game .machineArea .leverLabel{left:0;top:91%;font-size:clamp(7px,1.5vmin,11px);}
+#game .winLight .reelCell.middle{background:#fff0a6;box-shadow:inset 0 0 17px #ffcb4d;}
+@media (orientation:portrait) and (max-height:620px){
+ #game .machineArea{width:min(100%,calc((100dvh - 180px)*.91));}
+}
+@media (orientation:landscape) and (min-width:700px){
+ #game .machineArea{width:min(100%,740px,calc((100dvh - 35px)*.91))!important;max-width:740px!important;aspect-ratio:.91/1;max-height:none;margin:0;}
+}
+@media (orientation:landscape) and (max-width:699px){
+ #game .machineArea{width:min(100%,calc((100dvh - 68px)*.91))!important;max-height:none;}
+}
+@media (prefers-reduced-motion:reduce){#game .marquee3d::before{animation:none;}}
